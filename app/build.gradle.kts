@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val appVersion = providers.gradleProperty("versionName").get()
+
 android {
     namespace = "com.clawmes"
     compileSdk = 35
@@ -12,8 +14,21 @@ android {
         applicationId = "com.clawmes"
         minSdk = 34
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionName = appVersion
+        versionCode = appVersion.split('.').fold(0) { code, part -> code * 100 + part.toInt() }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = providers.environmentVariable("SIGNING_KEYSTORE").orNull?.let { keystore ->
+                signingConfigs.create("release") {
+                    storeFile = file(keystore)
+                    storePassword = providers.environmentVariable("SIGNING_PASSWORD").get()
+                    keyAlias = "clawmes"
+                    keyPassword = storePassword
+                }
+            }
+        }
     }
 
     compileOptions {

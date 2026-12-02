@@ -45,6 +45,14 @@ Formatting is enforced by Spotless with ktlint, configured in `.editorconfig`:
 ./gradlew spotlessApply
 ```
 
+## Release
+
+```sh
+scripts/release.sh 0.2.0
+```
+
+The script sets `versionName` in `gradle.properties`, commits, tags `v0.2.0` and pushes. The tag triggers a workflow that publishes a signed APK as a draft GitHub release.
+
 ## Structure
 
 | Package | Contents |
